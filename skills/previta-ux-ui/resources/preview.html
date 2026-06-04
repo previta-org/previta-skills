@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Previta · Design System Preview</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: var(--font-sans); color: var(--color-text);
+         background: var(--color-bg); line-height: var(--leading-normal); }
+  .wrap { max-width: var(--container-xl); margin:0 auto; padding: var(--space-8) var(--space-4); }
+  h1,h2,h3 { font-family: var(--font-display); color: var(--color-text-strong); line-height: var(--leading-tight); }
+  h1 { font-size: var(--text-4xl); margin:0 0 var(--space-2); }
+  h2 { font-size: var(--text-2xl); margin: var(--space-12) 0 var(--space-4);
+       padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
+  h3 { font-size: var(--text-lg); margin:0 0 var(--space-3); }
+  .sub { color: var(--color-text-muted); margin:0 0 var(--space-4); }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+  /* Buttons */
+  .btn { display:inline-flex; align-items:center; gap:var(--space-2); height:44px;
+    padding:0 var(--space-6); border-radius: var(--radius-2xl); border:1px solid transparent;
+    font:600 16px/1 var(--font-sans); cursor:pointer; transition: all var(--duration-base) var(--ease-standard); }
+  .btn:focus-visible { outline:none; box-shadow: var(--shadow-focus); }
+  .btn--primary { background: var(--color-primary); color:#fff; }
+  .btn--primary:hover { background: var(--color-primary-hover); }
+  .btn--secondary { background:#fff; color: var(--blue-600); border-color: var(--color-primary); }
+  .btn--success { background: var(--green-700); color:#fff; }
+  .btn--ghost { background:transparent; color: var(--blue-600); }
+  .btn--wa { background:#25D366; color:#fff; }
+  .btn:disabled { background: var(--gray-200); color: var(--gray-400); cursor:not-allowed; }
+
+  /* Swatches */
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--space-3); }
+  .sw { border-radius: var(--radius-md); overflow:hidden; box-shadow: var(--shadow-xs); background:#fff; }
+  .sw__c { height:64px; } .sw__l { padding:var(--space-2) var(--space-3); font-size:var(--text-xs); }
+  .sw__l b{display:block;color:var(--color-text-strong);font-size:var(--text-sm);}
+
+  /* Cards */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--space-6); }
+  .card { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6);
+    box-shadow: var(--shadow-sm); border:1px solid var(--color-border);
+    transition: all var(--duration-base) var(--ease-standard); }
+  .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .card__icon { width:56px;height:56px;border-radius:var(--radius-full); display:grid;place-items:center;
+    margin-bottom:var(--space-4); font-size:24px; }
+  .card h3 { color: var(--color-text-strong); }
+  .card ul { list-style:none; padding:0; margin:var(--space-3) 0 0; font-size:var(--text-sm); }
+  .card li { display:flex; gap:var(--space-2); padding:var(--space-1) 0; }
+  .tick { color: var(--green-700); font-weight:700; }
+
+  /* Form */
+  .form { max-width: var(--container-form); background:#fff; border:1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-sm); }
+  .stepper { display:flex; gap:var(--space-2); margin-bottom: var(--space-6); font-size:var(--text-sm); color:var(--color-text-muted); align-items:center;}
+  .bar { flex:1; height:6px; border-radius:var(--radius-full); background:var(--gray-200); overflow:hidden;}
+  .bar > i { display:block; height:100%; width:37%; background:var(--color-primary); }
+  .field { margin-bottom: var(--space-5); }
+  .field__label { display:block; font-size:var(--text-sm); font-weight:600; color:var(--color-text-strong); margin-bottom:var(--space-2); }
+  .req { color: var(--color-danger); }
+  .field__help { font-size:13px; color:var(--color-text-muted); margin:0 0 var(--space-2); }
+  .input { width:100%; height:44px; padding:0 var(--space-4); font-size:16px; color:var(--color-text);
+    border:1px solid var(--color-border); border-radius:var(--radius-lg); background:#fff;
+    transition: all var(--duration-base) var(--ease-standard); }
+  .input:focus { outline:none; border-color: var(--color-primary); box-shadow: var(--shadow-focus); }
+  .input--err { border-color: var(--color-danger); }
+  .field__error { display:flex; gap:6px; align-items:center; color: var(--color-danger); font-size:13px; margin:var(--space-2) 0 0; }
+  .choices { display:grid; gap:var(--space-2); }
+  .choice { display:flex; align-items:center; gap:var(--space-3); padding:var(--space-3) var(--space-4);
+    border:1px solid var(--color-border); border-radius:var(--radius-lg); cursor:pointer; min-height:44px; }
+  .choice:has(input:checked) { border-color: var(--color-primary); background: var(--blue-50); }
+  .choice input { width:20px;height:20px; accent-color: var(--color-primary); }
+  .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:var(--radius-md);
+    font-size:12px; font-weight:600; }
+  .badge--ok { background: var(--green-50); color: var(--green-800); }
+  .badge--pend { background: var(--color-warning-bg); color: var(--color-warning); }
+  .badge--info { background: var(--blue-50); color: var(--blue-800); }
+  .row { display:flex; gap:var(--space-3); flex-wrap:wrap; align-items:center; }
+  .alert { display:flex; gap:var(--space-3); padding:var(--space-4); border-radius:var(--radius-lg);
+    border-left:4px solid; margin-bottom:var(--space-3); font-size:var(--text-sm); }
+  .alert--info{ background:var(--color-info-bg); border-color:var(--color-info); }
+  .alert--ok{ background:var(--color-success-bg); border-color:var(--color-success); }
+  .alert--warn{ background:var(--color-warning-bg); border-color:var(--color-warning); }
+  .alert--err{ background:var(--color-danger-bg); border-color:var(--color-danger); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="sub" style="font-family:var(--font-display);font-weight:700;color:var(--color-navy);letter-spacing:-.01em;font-size:22px">PRE<span style="color:var(--green-500)">V</span>ITA · Design System</p>
+  <h1>Sistema de diseño <span style="color:var(--green-500)">salud</span></h1>
+  <p class="sub">Componentes renderizados con los tokens reales (<code>tokens.css</code>). Especialistas en la prevención.</p>
+
+  <h2>Color</h2>
+  <div class="swatches">
+    <div class="sw"><div class="sw__c" style="background:var(--navy-500)"></div><div class="sw__l"><b>Navy</b>#004269 · marca</div></div>
+    <div class="sw"><div class="sw__c" style="background:var(--green-500)"></div><div class="sw__l"><b>Green</b>#7CB62D · vitalidad</div></div>
+    <div class="sw"><div class="sw__c" style="background:var(--blue-500)"></div><div class="sw__l"><b>Blue</b>#3D9BE9 · acción</div></div>
+    <div class="sw"><div class="sw__c" style="background:var(--slate)"></div><div class="sw__l"><b>Slate</b>#324158 · texto</div></div>
+    <div class="sw"><div class="sw__c" style="background:var(--color-success)"></div><div class="sw__l"><b>Success</b>#2e9e2e</div></div>
+    <div class="sw"><div class="sw__c" style="background:var(--color-warning)"></div><div class="sw__l"><b>Warning</b>#c97a00</div></div>
+    <div class="sw"><div class="sw__c" style="background:var(--color-danger)"></div><div class="sw__l"><b>Danger</b>#cf3a2e</div></div>
+    <div class="sw"><div class="sw__c" style="background:var(--gray-200)"></div><div class="sw__l"><b>Tint</b>#dde8eb · cards</div></div>
+  </div>
+
+  <h2>Botones</h2>
+  <div class="row">
+    <button class="btn btn--primary">Conocer más</button>
+    <button class="btn btn--secondary">Secundario</button>
+    <button class="btn btn--success">✓ Enviar respuestas</button>
+    <button class="btn btn--ghost">Cancelar</button>
+    <button class="btn btn--wa">WhatsApp</button>
+    <button class="btn btn--primary" disabled>Deshabilitado</button>
+  </div>
+
+  <h2>Tarjetas de beneficio</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card__icon" style="background:var(--blue-50);color:var(--blue-600)">⚕️</div>
+      <h3>Acceso médico integral</h3>
+      <ul><li><span class="tick">✓</span> Red médica nacional</li><li><span class="tick">✓</span> Atención sin trámites</li></ul>
+    </div>
+    <div class="card">
+      <div class="card__icon" style="background:var(--green-50);color:var(--green-700)">📈</div>
+      <h3>Optimización de costos</h3>
+      <ul><li><span class="tick">✓</span> Prevención de urgencias</li><li><span class="tick">✓</span> Tarifas preferenciales</li></ul>
+    </div>
+    <div class="card">
+      <div class="card__icon" style="background:var(--gray-200);color:var(--navy-500)">🛡️</div>
+      <h3>Bienestar que se nota</h3>
+      <ul><li><span class="tick">✓</span> Programas personalizados</li><li><span class="tick">✓</span> Check-ups oportunos</li></ul>
+    </div>
+  </div>
+
+  <h2>Estados / Badges / Alertas</h2>
+  <div class="row" style="margin-bottom:var(--space-4)">
+    <span class="badge badge--ok">✓ Completado</span>
+    <span class="badge badge--pend">● Pendiente</span>
+    <span class="badge badge--info">i Información</span>
+  </div>
+  <div class="alert alert--info"><b>i</b><div>Sus datos se manejan bajo nuestro <a href="#">Aviso de privacidad</a> (ISO 27001).</div></div>
+  <div class="alert alert--ok"><b>✓</b><div>Respuestas guardadas automáticamente.</div></div>
+  <div class="alert alert--warn"><b>!</b><div>Valor fuera del rango habitual: confírmelo antes de continuar.</div></div>
+  <div class="alert alert--err"><b>✕</b><div>No pudimos guardar sus respuestas. Revise su conexión e intente de nuevo.</div></div>
+
+  <h2>Cuestionario dinámico (patrón)</h2>
+  <form class="form" onsubmit="return false">
+    <div class="stepper"><span>Paso 3 de 8</span><span class="bar"><i></i></span><span>37%</span></div>
+
+    <div class="field">
+      <label class="field__label" for="bp">Presión arterial (mmHg) <span class="req" aria-hidden="true">*</span><span class="sr-only">(obligatorio)</span></label>
+      <p class="field__help" id="bp-help">Ejemplo: 120/80</p>
+      <input class="input" id="bp" inputmode="numeric" aria-describedby="bp-help" placeholder="120/80" />
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="em">Correo electrónico <span class="req">*</span></label>
+      <input class="input input--err" id="em" value="juan@@correo" aria-invalid="true" aria-describedby="em-err" />
+      <p class="field__error" id="em-err" role="alert">✕ Ingrese un correo válido.</p>
+    </div>
+
+    <fieldset style="border:0;padding:0;margin:0 0 var(--space-5)">
+      <legend class="field__label">¿Ha presentado alguno de estos síntomas? <span class="req">*</span></legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="s" /> Ninguno</label>
+        <label class="choice"><input type="radio" name="s" checked /> Dolor de cabeza frecuente</label>
+        <label class="choice"><input type="radio" name="s" /> Mareo o fatiga</label>
+      </div>
+    </fieldset>
+
+    <div class="row" style="justify-content:space-between;margin-top:var(--space-6)">
+      <button class="btn btn--ghost">← Atrás</button>
+      <button class="btn btn--primary">Siguiente →</button>
+    </div>
+  </form>
+
+  <p class="sub" style="margin-top:var(--space-12);font-size:var(--text-xs)">©2026 Previta · Tokens: <code>tokens.css</code> / <code>tokens.json</code></p>
+</div>
+</body>
+</html>

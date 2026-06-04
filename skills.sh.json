@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Design",
+      "description": "Previta brand, design system, and UX/UI guidelines for building accessible, trust-first health web apps.",
+      "skills": [
+        "previta-ux-ui"
+      ]
+    }
+  ]
+}
